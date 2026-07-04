@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>NexoraAI - Premium AI Assistant</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/atom-one-dark.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div>
+                    <span class="sidebar-logo">🤖</span>
+                    <span>NexoraAI Chats</span>
+                </div>
+                <button class="icon-btn" id="close-sidebar">×</button>
+            </div>
+            <div class="sidebar-actions">
+                <div class="sidebar-label">Saved chats</div>
+            </div>
+            <div class="chat-list" id="chat-list"></div>
+        </aside>
+
+        <main class="main-panel">
+            <header class="top-bar">
+                <button class="icon-btn menu-toggle" id="menu-toggle" title="Menu">☰</button>
+                <div class="top-title logo-title">
+                    <div class="logo-badge" aria-label="Nexora AI logo">
+                        <img src="{{ url_for('static', filename='logo.png') }}" alt="Nexora AI logo" class="logo-img" />
+                    </div>
+                    <span>NexoraAI</span>
+                </div>
+            </header>
+
+            <div class="menu-popup hidden" id="menu-popup">
+                <button class="menu-popup-item" id="popup-new-chat">➕ New Chat</button>
+                <button class="menu-popup-item" id="popup-history">📚 History</button>
+            </div>
+
+            <section class="hero-panel">
+                <div class="hero-copy">
+                    <h2 class="hero-title">Where should we start?</h2>
+                </div>
+                <div class="quick-actions">
+                    <button class="quick-action" id="explore-btn">🏏 Explore IPL Fan Zone</button>
+                    <button class="quick-action" id="write-btn">📄 Write anything</button>
+                    <button class="quick-action" id="learn-btn">📚 Help me learn</button>
+                </div>
+            </section>
+
+            <section class="chat-panel hidden">
+                <div class="status-bar hidden">
+                    <div>
+                        <span class="status-pill">Active</span>
+                        <span id="current-title">New Smart Chat</span>
+                    </div>
+                    <div class="session-actions">
+                        <button class="secondary-btn" id="rename-chat">Rename</button>
+                        <button class="secondary-btn" id="delete-chat">Delete</button>
+                    </div>
+                </div>
+                <div id="chat-log" class="chat-log"></div>
+            </section>
+
+            <section class="composer">
+                <div class="composer-row">
+                    <textarea id="prompt" rows="1" placeholder="Ask NexoraAI" autocomplete="off"></textarea>
+                    <button class="icon-btn send-btn" id="send-btn" title="Send">➤</button>
+                </div>
+                <div class="composer-footer">
+                    <span id="stream-status">Ready to chat.</span>
+                    <button class="stop-btn hidden" id="stop-btn">Stop</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div class="modal-backdrop hidden" id="modal-backdrop">
+        <div class="modal-dialog">
+            <div class="modal-header" id="modal-title">Prompt</div>
+            <textarea id="modal-input" class="modal-input" rows="4"></textarea>
+            <div class="modal-actions">
+                <button class="secondary-btn" id="modal-cancel">Cancel</button>
+                <button class="primary-btn" id="modal-ok">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/markdown-it/13.0.1/markdown-it.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
